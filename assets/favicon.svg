@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Hard red offset shadow matching portfolio cards -->
+  <rect x="7" y="7" width="53" height="53" rx="8" fill="#E62638" />
+  <!-- Main ink badge -->
+  <rect x="3" y="3" width="53" height="53" rx="8" fill="#171717" />
+  <!-- Geometric "b" (bagoes) in white -->
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M12 15H17.5V24.5C18.7 23.3 20.4 22.6 22.4 22.6C26.4 22.6 29.2 25.6 29.2 31.8C29.2 38 26.4 41 22.4 41C20.4 41 18.7 40.3 17.5 39.1V40.5H12V15ZM17.5 31.8C17.5 34.9 19 36.6 20.9 36.6C22.8 36.6 24 34.9 24 31.8C24 28.7 22.8 27 20.9 27C19 27 17.5 28.7 17.5 31.8Z"
+    fill="#FFFFFF"
+  />
+  <!-- Geometric "d" (dev) in accent red -->
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M41.5 15H47V40.5H41.5V39.1C40.3 40.3 38.6 41 36.6 41C32.6 41 29.8 38 29.8 31.8C29.8 25.6 32.6 22.6 36.6 22.6C38.6 22.6 40.3 23.3 41.5 24.5V15ZM41.5 31.8C41.5 28.7 40 27 38.1 27C36.2 27 35 28.7 35 31.8C35 34.9 36.2 36.6 38.1 36.6C40 36.6 41.5 34.9 41.5 31.8Z"
+    fill="#E62638"
+  />
+</svg>
