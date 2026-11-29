@@ -1,0 +1,13 @@
+{
+  "name": "bagoesdev-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bagoesdev personal portfolio built with HTML and Tailwind CSS",
+  "scripts": {
+    "dev": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch",
+    "build": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

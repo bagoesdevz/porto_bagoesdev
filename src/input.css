@@ -1,0 +1,310 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .bg-grid-pattern {
+    background-color: #ffffff;
+    background-image:
+      linear-gradient(#1717170e 1px, transparent 1px),
+      linear-gradient(90deg, #1717170e 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .portrait-crosshair::before {
+    content: '';
+    position: absolute;
+    inset: 6% -1% 8%;
+    z-index: -1;
+    border: 1px dashed #e6263866;
+    background:
+      linear-gradient(90deg, transparent calc(50% - 0.5px), #e626382c 50%, transparent calc(50% + 0.5px)),
+      linear-gradient(transparent calc(50% - 0.5px), #e626382c 50%, transparent calc(50% + 0.5px));
+    pointer-events: none;
+  }
+
+  .ripped-strip {
+    clip-path: polygon(
+      0 7%, 8% 2%, 15% 9%, 24% 0, 38% 7%, 48% 1%, 61% 6%, 73% 0, 85% 8%, 100% 2%,
+      100% 94%, 90% 100%, 80% 93%, 70% 99%, 55% 94%, 43% 100%, 31% 91%, 20% 98%, 10% 94%, 0 100%
+    );
+  }
+
+  .hero-scanline {
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(230, 38, 56, 0.08) 50%,
+      rgba(230, 38, 56, 0.35) 51%,
+      transparent 53%
+    );
+    animation: hero-scan 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  .hero-beam {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(230, 38, 56, 0.85) 50%,
+      transparent 100%
+    );
+    animation: hero-beam-sweep 3.8s ease-in-out infinite;
+  }
+
+  .hero-char-active {
+    color: #e62638;
+    text-shadow: 0 0 18px rgba(230, 38, 56, 0.35);
+  }
+
+  .hero-cursor {
+    animation: hero-blink 0.9s steps(2, start) infinite;
+  }
+
+  .hero-spin-slow {
+    animation: hero-spin 10s linear infinite;
+  }
+
+  .reveal {
+    opacity: 0;
+    translate: 0 22px;
+    filter: blur(4px);
+    transition:
+      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      translate 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    translate: 0 0;
+    filter: blur(0);
+  }
+
+  .portrait-color-scan {
+    animation: portrait-color-reveal 7s ease-in-out infinite;
+    will-change: clip-path, opacity;
+  }
+
+  .portrait-scan-beam {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(230, 38, 56, 0.95) 50%,
+      transparent 100%
+    );
+    box-shadow: 0 0 14px rgba(230, 38, 56, 0.65);
+    animation: portrait-beam-sweep 7s ease-in-out infinite;
+    will-change: top, opacity;
+  }
+
+  /* Autonomous AI "dev" Construction Animation */
+  .dev-stage .dev-final-text {
+    opacity: 0;
+    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0s;
+  }
+
+  .dev-stage.is-assembled .dev-final-text {
+    opacity: 1;
+    transition-delay: 0.44s;
+  }
+
+  .dev-stage.is-final .dev-final-text {
+    opacity: 1;
+    transition-delay: 0s;
+  }
+
+  .dev-stage .dev-blueprint,
+  .dev-stage .dev-vectors,
+  .dev-stage .dev-fragments,
+  .dev-stage .dev-palette,
+  .dev-stage .dev-scan,
+  .dev-stage .dev-ai-cursor {
+    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .dev-stage .dev-blueprint {
+    opacity: 0;
+  }
+
+  .dev-stage .dev-palette {
+    opacity: 0;
+    transform: translateY(4px);
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .dev-stage.is-assembled .dev-palette {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .dev-stage.is-blueprint .dev-blueprint,
+  .dev-stage.is-vector .dev-blueprint,
+  .dev-stage.is-assembled .dev-blueprint {
+    opacity: 1;
+  }
+
+  .dev-stage.is-final .dev-blueprint,
+  .dev-stage.is-final .dev-vectors,
+  .dev-stage.is-final .dev-fragments,
+  .dev-stage.is-final .dev-palette,
+  .dev-stage.is-final .dev-scan,
+  .dev-stage.is-final .dev-ai-cursor {
+    opacity: 0 !important;
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .dev-frag {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition:
+      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.22s ease;
+  }
+
+  .dev-stage.is-assembled .dev-frag {
+    opacity: 0.96;
+    transform: translate(0, 0) scale(1) !important;
+  }
+
+  .dev-stage.is-final .dev-frag {
+    opacity: 0;
+  }
+
+  .dev-scan-line {
+    opacity: 0;
+  }
+
+  .dev-stage.is-assembled .dev-scan-line {
+    animation: dev-validate-scan 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.28s forwards;
+  }
+}
+
+@keyframes hero-scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes hero-beam-sweep {
+  0%, 100% {
+    top: 8%;
+    opacity: 0;
+  }
+  15%, 85% {
+    opacity: 0.75;
+  }
+  50% {
+    top: 90%;
+    opacity: 0.9;
+  }
+}
+
+@keyframes hero-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+@keyframes hero-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes portrait-color-reveal {
+  0%, 8% {
+    clip-path: inset(0 0 100% 0);
+    opacity: 1;
+  }
+  36%, 82% {
+    clip-path: inset(0 0 0% 0);
+    opacity: 1;
+  }
+  94% {
+    clip-path: inset(0 0 0% 0);
+    opacity: 0;
+  }
+  95%, 100% {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+  }
+}
+
+@keyframes portrait-beam-sweep {
+  0%, 6% {
+    top: 0%;
+    opacity: 0;
+  }
+  9% {
+    top: 0%;
+    opacity: 0.95;
+  }
+  36% {
+    top: 100%;
+    opacity: 0.95;
+  }
+  40%, 100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes dev-validate-scan {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  15% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(var(--scan-dist, 260px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    translate: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+
+  .portrait-color-scan {
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+
+  .portrait-scan-beam {
+    display: none !important;
+  }
+
+  .dev-stage .dev-final-text {
+    opacity: 1 !important;
+  }
+
+  .dev-stage .dev-blueprint,
+  .dev-stage .dev-vectors,
+  .dev-stage .dev-fragments,
+  .dev-stage .dev-palette,
+  .dev-stage .dev-scan,
+  .dev-stage .dev-ai-cursor {
+    display: none !important;
+  }
+}

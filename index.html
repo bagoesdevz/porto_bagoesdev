@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bagoesdev — Bagus Stiyo Budi | AI-Powered Product Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./dist/output.css" />
+</head>
+<body class="bg-grid-pattern m-0 font-sans text-ink antialiased">
+
+  <!-- Intro Hero -->
+  <section id="top" class="relative grid min-h-[100svh] place-items-center overflow-hidden border-b border-ink p-6 max-[580px]:p-3">
+    <!-- Neural Network Canvas -->
+    <canvas id="hero-neural-canvas" aria-hidden="true" class="pointer-events-none absolute inset-0 z-0 h-full w-full"></canvas>
+
+    <!-- Top HUD Telemetry -->
+    <div class="pointer-events-none absolute top-5 right-[5%] left-[5%] z-[3] flex items-center justify-between font-mono text-[11px] font-bold tracking-[0.12em] max-[580px]:top-4 max-[580px]:text-[9px]">
+      <div class="flex items-center gap-2 border border-ink bg-white/90 px-2.5 py-1 backdrop-blur-[2px]">
+        <span class="relative flex h-2 w-2">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-accent"></span>
+        </span>
+        <span>SYS.00 // BAGOESDEV.AI</span>
+      </div>
+      <div class="hidden items-center gap-3 border border-ink/25 bg-white/80 px-2.5 py-1 text-ink/75 backdrop-blur-[2px] sm:flex">
+        <span>ROLE: <b class="text-ink">PRODUCT_BUILDER</b></span>
+        <span class="text-accent">/</span>
+        <span>STATUS: <b class="text-accent">ONLINE</b></span>
+      </div>
+    </div>
+
+    <!-- Centerpiece AI Wordmark -->
+    <div class="relative z-[3] flex max-w-full flex-col items-center gap-6 max-[580px]:gap-4">
+      <div class="inline-flex items-center gap-2 border border-ink bg-white px-3 py-1 font-mono text-[10px] font-bold tracking-[0.18em] shadow-[3px_3px_0_#e62638] max-[580px]:text-[9px]">
+        <span class="hero-spin-slow inline-block text-accent">✳</span>
+        <span>AI-POWERED PRODUCT BUILDER</span>
+      </div>
+
+      <div class="group relative px-5 py-3 max-[580px]:px-2 max-[580px]:py-2">
+        <!-- Targeting Corner Brackets -->
+        <span aria-hidden="true" class="pointer-events-none absolute top-0 left-0 h-4 w-4 border-t-2 border-l-2 border-ink transition-all duration-300 group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:border-accent max-[580px]:h-3 max-[580px]:w-3"></span>
+        <span aria-hidden="true" class="pointer-events-none absolute top-0 right-0 h-4 w-4 border-t-2 border-r-2 border-ink transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:border-accent max-[580px]:h-3 max-[580px]:w-3"></span>
+        <span aria-hidden="true" class="pointer-events-none absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2 border-ink transition-all duration-300 group-hover:-translate-x-1 group-hover:translate-y-1 group-hover:border-accent max-[580px]:h-3 max-[580px]:w-3"></span>
+        <span aria-hidden="true" class="pointer-events-none absolute right-0 bottom-0 h-4 w-4 border-r-2 border-b-2 border-ink transition-all duration-300 group-hover:translate-x-1 group-hover:translate-y-1 group-hover:border-accent max-[580px]:h-3 max-[580px]:w-3"></span>
+
+        <h1
+          id="hero-title"
+          aria-label="bagoesdev"
+          style="font-family: 'Proxima Nova', 'ProximaNova', 'Montserrat', 'Space Grotesk', sans-serif;"
+          class="m-0 max-w-full select-none whitespace-nowrap text-center text-[clamp(40px,15.5vw,220px)] font-bold leading-none tracking-[-0.055em] text-ink max-[760px]:tracking-[-0.05em] max-[580px]:text-[15.6vw]"
+        ><span>bagoes</span><span id="dev-stage" class="dev-stage relative inline-block cursor-pointer" title="Replay AI construction"><span class="dev-final-text text-accent"><span class="dev-char">d</span><span class="dev-char">e</span><span class="dev-char">v</span><span id="dev-baseline-probe" class="inline-block h-0 w-0 align-baseline"></span></span><svg id="dev-canvas-svg" aria-hidden="true" class="pointer-events-none absolute inset-0 z-[3] h-full w-full overflow-visible"></svg></span></h1>
+      </div>
+
+      <!-- AI Prompt / Telemetry Pill -->
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <div class="flex items-center gap-2 border border-ink bg-[#181818] px-3.5 py-2 font-mono text-[11px] font-bold tracking-[0.06em] text-white shadow-[4px_4px_0_#e62638] max-[580px]:px-3 max-[580px]:py-1.5 max-[580px]:text-[10px]">
+          <span class="text-accent">&gt;_</span>
+          <span id="hero-typewriter">TURNING IDEAS INTO LIVE WEB PRODUCTS</span>
+          <span aria-hidden="true" class="hero-cursor inline-block h-3.5 w-[7px] bg-accent"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom HUD Bar -->
+    <div class="absolute right-[5%] bottom-5 left-[5%] z-[3] flex items-center justify-between font-mono text-[11px] font-bold tracking-[0.1em] max-[580px]:bottom-4 max-[580px]:text-[9px]">
+      <span class="text-ink/75">[01] DESIGN × CODE × AI</span>
+      <a href="#about" class="group inline-flex items-center gap-2 border border-ink bg-white px-3 py-1.5 text-ink transition-all hover:-translate-y-0.5 hover:bg-ink hover:text-white">
+        <span>INITIALIZE</span>
+        <span class="text-accent transition-transform group-hover:translate-y-0.5">↓</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="relative flex min-h-[100svh] flex-col justify-between pt-10 max-[950px]:min-h-0 max-[580px]:pt-8">
+    <div class="mx-auto flex w-full max-w-[1480px] flex-1 flex-col px-[4%]">
+      <div class="reveal flex justify-between font-mono text-[12px] font-bold tracking-[1px] max-[760px]:text-[9px]">
+        <span>01 / ABOUT ME</span>
+        <span>AI-POWERED PRODUCT BUILDER</span>
+      </div>
+
+      <h2 class="reveal mt-3 mb-0 text-[clamp(48px,6.5vw,96px)] font-bold leading-[0.92] tracking-[-0.075em] max-[580px]:text-[clamp(44px,12vw,68px)]" style="--reveal-delay: 80ms;">
+        ABOUT ME<span class="text-accent">.</span>
+      </h2>
+
+      <div class="relative grid flex-1 min-h-[460px] grid-cols-[minmax(0,1.08fr)_minmax(0,1.12fr)_minmax(0,0.98fr)] items-stretch gap-[clamp(16px,3vw,48px)] pt-3 max-[950px]:min-h-0 max-[950px]:grid-cols-2 max-[950px]:gap-5 max-[580px]:flex max-[580px]:flex-col max-[580px]:gap-6 max-[580px]:pt-5">
+
+        <!-- Left Bio Column -->
+        <div class="reveal relative z-[2] flex flex-col gap-5 self-center py-6 pb-8 max-[950px]:col-start-1 max-[950px]:row-start-1 max-[950px]:py-4 max-[580px]:order-2 max-[580px]:gap-[18px] max-[580px]:self-stretch max-[580px]:p-0" style="--reveal-delay: 120ms;">
+          <span class="inline-block -rotate-3 self-start border border-ink bg-white px-[10px] py-[7px] font-mono text-[10px] font-bold">
+            &lt;/&gt; PRODUCT BUILDER
+          </span>
+
+          <h3 class="m-0 text-[clamp(30px,3.8vw,54px)] font-black leading-[0.96] tracking-[-0.07em] max-[950px]:text-[clamp(28px,4.8vw,46px)] max-[580px]:text-[clamp(30px,8.5vw,48px)]">
+            Hello Dude!<br />
+            I'm <span class="text-accent">Bagus<br />Stiyo Budi</span>.
+          </h3>
+
+          <p class="m-0 max-w-[42ch] text-[15px] leading-[1.65] max-[760px]:text-[13px] max-[580px]:max-w-none">
+            I turn ideas into live digital products. Combining sharp visual direction and AI-assisted development to ship websites and web apps fast, purposeful, and ready for real users.
+          </p>
+
+          <a href="#work" class="inline-block self-start bg-[#181818] px-5 py-[15px] text-[12px] font-extrabold text-white shadow-[4px_4px_#e62638] transition-transform hover:-translate-y-0.5 max-[580px]:w-full max-[580px]:text-center">
+            EXPLORE MY WORK ↗
+          </a>
+
+          <div class="max-w-[340px] border-t border-ink pt-[12px] font-mono text-[10px] font-bold leading-[1.6] tracking-[0.05em] max-[580px]:max-w-none">
+            01 — IDEA TO LIVE PRODUCT.<br />
+            02 — FAST, PURPOSEFUL EXECUTION.
+          </div>
+        </div>
+
+        <!-- Center Portrait -->
+        <figure class="reveal portrait-crosshair relative isolate m-0 flex h-full min-h-[460px] items-end justify-center self-end min-[951px]:-translate-x-2 max-[950px]:col-start-2 max-[950px]:row-start-1 max-[950px]:min-h-[440px] max-[950px]:self-stretch max-[950px]:overflow-hidden max-[950px]:border-b-2 max-[950px]:border-ink max-[580px]:order-1 max-[580px]:min-h-[400px] max-[580px]:w-full max-[580px]:border max-[580px]:border-ink max-[580px]:bg-white/60 max-[580px]:shadow-[4px_4px_0_#171717]" style="--reveal-delay: 200ms;">
+          <span class="absolute top-[3%] left-0 z-[2] -rotate-3 border border-ink bg-white px-[9px] py-[7px] font-mono text-[10px] font-bold max-[950px]:top-3 max-[950px]:left-3">
+            FIG. 01 / BAGUS
+          </span>
+          <span aria-hidden="true" class="absolute top-[4%] right-[-3%] z-[2] font-mono text-[24px] leading-none text-accent max-[950px]:top-3 max-[950px]:right-3">+</span>
+          <span aria-hidden="true" class="absolute bottom-[7%] left-[-3%] z-[2] font-mono text-[24px] leading-none text-accent max-[950px]:bottom-3 max-[950px]:left-3">+</span>
+
+          <div class="absolute -bottom-4 left-1/2 z-[1] h-[96%] -translate-x-1/2 max-[950px]:bottom-0 max-[950px]:h-[94%]">
+            <img
+              src="./assets/bagus-portrait-v2.png"
+              alt="Bagus Stiyo Budi wearing sunglasses and an open checkered shirt over a black t-shirt"
+              class="block h-full w-auto max-w-none object-contain object-bottom grayscale contrast-[1.06] drop-shadow-[7px_3px_0_#1717170a]"
+            />
+            <img
+              src="./assets/bagus-portrait-v2.png"
+              alt=""
+              aria-hidden="true"
+              class="portrait-color-scan pointer-events-none absolute inset-0 h-full w-full object-contain object-bottom"
+            />
+            <span aria-hidden="true" class="portrait-scan-beam pointer-events-none absolute right-[-6%] left-[-6%] z-[2] h-[2px]"></span>
+          </div>
+
+          <span class="absolute right-[-4%] bottom-[12%] z-[2] rotate-4 bg-accent px-[10px] py-2 font-mono text-[10px] font-bold text-white max-[950px]:right-3 max-[950px]:bottom-4">
+            THE HUMAN BEHIND THE CODE.
+          </span>
+        </figure>
+
+        <!-- Right Bio Column -->
+        <div class="reveal relative z-[2] flex flex-col gap-4 self-center py-6 pb-8 max-[950px]:col-span-2 max-[950px]:row-start-2 max-[950px]:grid max-[950px]:grid-cols-2 max-[950px]:items-start max-[950px]:gap-6 max-[950px]:pt-2 max-[950px]:pb-10 max-[580px]:order-3 max-[580px]:grid max-[580px]:grid-cols-2 max-[580px]:gap-[14px] max-[580px]:self-stretch max-[580px]:p-0 max-[580px]:pb-6" style="--reveal-delay: 280ms;">
+          <div aria-hidden="true" class="text-[52px] leading-none text-accent max-[950px]:hidden">✳</div>
+
+          <div class="border-t border-ink pt-3">
+            <h4 class="m-0 mb-3 text-[20px] font-black leading-none tracking-[-0.04em] max-[580px]:text-[16px]">
+              MY TOOLKIT /
+            </h4>
+            <div class="flex flex-wrap gap-2.5">
+              <!-- Claude -->
+              <div role="img" aria-label="Claude" title="Claude" class="group relative grid h-12 w-12 place-items-center border border-ink bg-white text-ink transition-all duration-200 hover:-translate-y-0.5 hover:text-accent hover:shadow-[3px_3px_0_#e62638] max-[580px]:h-10 max-[580px]:w-10">
+                <svg viewBox="0 0 24 24" class="h-[22px] w-[22px] max-[580px]:h-[18px] max-[580px]:w-[18px]" fill="currentColor" aria-hidden="true">
+                  <path d="M12 1.5l1.3 6.1 4.6-4.3-2.5 5.7 6-1.5-5.1 3.7 5.7 2.2-6.2.4 3.8 5-5.3-3.2-.3 6.2-1.8-6-4 4.8 1.9-5.9-6 .8 5.2-3.4-5.4-3 6.1.3-3.4-5.2 5.2 3.3L12 1.5z" />
+                </svg>
+                <span class="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap bg-ink px-1.5 py-0.5 font-mono text-[9px] font-bold text-white opacity-0 transition-opacity group-hover:opacity-100">Claude</span>
+              </div>
+
+              <!-- Codex -->
+              <div role="img" aria-label="Codex" title="Codex" class="group relative grid h-12 w-12 place-items-center border border-ink bg-white text-ink transition-all duration-200 hover:-translate-y-0.5 hover:text-accent hover:shadow-[3px_3px_0_#e62638] max-[580px]:h-10 max-[580px]:w-10">
+                <svg viewBox="0 0 24 24" class="h-[22px] w-[22px] max-[580px]:h-[18px] max-[580px]:w-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2.5l8.2 4.7v9.6L12 21.5l-8.2-4.7V7.2L12 2.5z" />
+                  <path d="M8.5 9.8l2.5 2.2-2.5 2.2" />
+                  <path d="M12.5 14.2h3.2" />
+                </svg>
+                <span class="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap bg-ink px-1.5 py-0.5 font-mono text-[9px] font-bold text-white opacity-0 transition-opacity group-hover:opacity-100">Codex</span>
+              </div>
+
+              <!-- Antigravity -->
+              <div role="img" aria-label="Antigravity" title="Antigravity" class="group relative grid h-12 w-12 place-items-center border border-ink bg-white text-ink transition-all duration-200 hover:-translate-y-0.5 hover:text-accent hover:shadow-[3px_3px_0_#e62638] max-[580px]:h-10 max-[580px]:w-10">
+                <svg viewBox="0 0 24 24" class="h-[22px] w-[22px] max-[580px]:h-[18px] max-[580px]:w-[18px]" fill="currentColor" aria-hidden="true">
+                  <path d="M12 3C9.6 3 7.7 7.6 5.2 15.1c-1 3-1.4 4.2-.6 4.9.8.7 2-.2 3.8-2.3 1.4-1.6 2.5-2.4 3.6-2.4s2.2.8 3.6 2.4c1.8 2.1 3 3 3.8 2.3.8-.7.4-1.9-.6-4.9C16.3 7.6 14.4 3 12 3z" />
+                </svg>
+                <span class="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap bg-ink px-1.5 py-0.5 font-mono text-[9px] font-bold text-white opacity-0 transition-opacity group-hover:opacity-100">Antigravity</span>
+              </div>
+
+              <!-- Supabase -->
+              <div role="img" aria-label="Supabase" title="Supabase" class="group relative grid h-12 w-12 place-items-center border border-ink bg-white text-ink transition-all duration-200 hover:-translate-y-0.5 hover:text-accent hover:shadow-[3px_3px_0_#e62638] max-[580px]:h-10 max-[580px]:w-10">
+                <svg viewBox="0 0 24 24" class="h-[22px] w-[22px] max-[580px]:h-[18px] max-[580px]:w-[18px]" fill="currentColor" aria-hidden="true">
+                  <path d="M13.3 2.5L4.5 13.8h6.8l-.6 7.7 8.8-11.3h-6.8l.6-7.7z" />
+                </svg>
+                <span class="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap bg-ink px-1.5 py-0.5 font-mono text-[9px] font-bold text-white opacity-0 transition-opacity group-hover:opacity-100">Supabase</span>
+              </div>
+
+              <!-- VS Code -->
+              <div role="img" aria-label="VS Code" title="VS Code" class="group relative grid h-12 w-12 place-items-center border border-ink bg-white text-ink transition-all duration-200 hover:-translate-y-0.5 hover:text-accent hover:shadow-[3px_3px_0_#e62638] max-[580px]:h-10 max-[580px]:w-10">
+                <svg viewBox="0 0 24 24" class="h-[22px] w-[22px] max-[580px]:h-[18px] max-[580px]:w-[18px]" fill="currentColor" aria-hidden="true">
+                  <path d="M17.5 2L7.7 10.9 3.6 7.8 2 8.7v6.6l1.6.9 4.1-3.1 9.8 8.9 4.5-2.1V4.1L17.5 2zm0 4.6v10.8L11.1 12l6.4-5.4z" />
+                </svg>
+                <span class="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap bg-ink px-1.5 py-0.5 font-mono text-[9px] font-bold text-white opacity-0 transition-opacity group-hover:opacity-100">VS Code</span>
+              </div>
+
+              <!-- Figcraft -->
+              <div role="img" aria-label="Figcraft" title="Figcraft" class="group relative grid h-12 w-12 place-items-center border border-ink bg-white text-ink transition-all duration-200 hover:-translate-y-0.5 hover:text-accent hover:shadow-[3px_3px_0_#e62638] max-[580px]:h-10 max-[580px]:w-10">
+                <svg viewBox="0 0 24 24" class="h-[22px] w-[22px] max-[580px]:h-[18px] max-[580px]:w-[18px]" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 3h3v6H9a3 3 0 010-6z" />
+                  <path d="M12 3h3a3 3 0 010 6h-3V3z" />
+                  <path d="M9 9h3v6H9a3 3 0 010-6z" />
+                  <path d="M9 15h3v3a3 3 0 01-3-3z" />
+                  <circle cx="15" cy="12" r="3" />
+                </svg>
+                <span class="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap bg-ink px-1.5 py-0.5 font-mono text-[9px] font-bold text-white opacity-0 transition-opacity group-hover:opacity-100">Figcraft</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-ink pt-3">
+            <h4 class="m-0 mb-3 text-[20px] font-black leading-none tracking-[-0.04em] max-[580px]:text-[16px]">
+              WHAT I DO /
+            </h4>
+            <div class="flex gap-[9px] border-b border-ink/15 py-2 text-[14px] font-bold max-[580px]:text-[12px]">
+              <span class="font-mono text-[11px] font-bold text-accent">01</span> Landing Pages &amp; Web Presence
+            </div>
+            <div class="flex gap-[9px] border-b border-ink/15 py-2 text-[14px] font-bold max-[580px]:text-[12px]">
+              <span class="font-mono text-[11px] font-bold text-accent">02</span> Rapid MVP &amp; Web App Building
+            </div>
+            <div class="flex gap-[9px] border-b border-ink/15 py-2 text-[14px] font-bold max-[580px]:text-[12px]">
+              <span class="font-mono text-[11px] font-bold text-accent">03</span> UI Direction &amp; Implementation
+            </div>
+          </div>
+
+          <span class="inline-block rotate-2 self-start border border-ink bg-white px-[10px] py-[7px] font-mono text-[11px] font-bold max-[950px]:col-span-full max-[950px]:justify-self-start">
+            ALWAYS LEARNING ↗
+          </span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Marquee Strip (Integrated inside About Me) -->
+    <div aria-label="AI-powered product builder" class="reveal ripped-strip relative z-[4] -mt-[2px] w-full overflow-hidden bg-[#191919] py-5 text-white max-[580px]:py-4">
+      <div class="flex w-max animate-marquee whitespace-nowrap text-[clamp(26px,4.5vw,58px)] font-black leading-none tracking-[-0.05em]">
+        <span class="pr-[0.4em]">AI-POWERED PRODUCT BUILDER ✳ IDEA TO LIVE PRODUCT ✳ </span>
+        <span aria-hidden="true" class="pr-[0.4em]">AI-POWERED PRODUCT BUILDER ✳ IDEA TO LIVE PRODUCT ✳ </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work & Contact Sections -->
+  <main class="mx-auto max-w-[1480px] px-[4%]">
+    <section id="work" class="py-20 max-[760px]:py-[50px]">
+      <div class="reveal flex justify-between font-mono text-[12px] font-bold tracking-[1px] max-[760px]:text-[9px]">
+        <span>02 / PROJECT ARCHIVE</span>
+        <span>LIVE PRODUCTS</span>
+      </div>
+
+      <h2 class="reveal mt-3 mb-[35px] text-[clamp(36px,6vw,76px)] font-bold leading-[0.9] tracking-[-0.075em]" style="--reveal-delay: 80ms;">
+        SELECTED<br />PROJECTS<span class="text-accent">.</span>
+      </h2>
+
+      <div class="grid grid-cols-4 gap-[22px] max-[1100px]:grid-cols-2 max-[760px]:grid-cols-1">
+        <a
+          href="https://kampung-tempe-gempeng.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group reveal block -rotate-1 border border-ink bg-white px-3 pt-3 pb-5 shadow-[4px_5px_0_#e62638] transition-transform duration-200 hover:-translate-y-2 max-[760px]:rotate-0"
+          style="--reveal-delay: 100ms;"
+        >
+          <div class="relative grid h-[170px] place-items-center overflow-hidden bg-[#202020] px-4 text-center text-[26px] font-black leading-[1.05] tracking-[-1.2px] text-white before:absolute before:inset-[14px] before:border before:border-white/35 before:content-['']">
+            <span class="absolute top-5 right-5 z-[2] bg-accent px-2 py-0.5 font-mono text-[9px] font-bold tracking-[0.08em] text-white">LIVE ↗</span>
+            <b class="z-[1]">Kampung<br />Tempe.</b>
+          </div>
+          <h3 class="mt-[15px] mb-[5px] flex items-center justify-between text-[1.1em] font-bold">
+            <span>Kampung Tempe Gempeng</span>
+            <span class="text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+          </h3>
+          <p class="m-0 mb-2 text-[12px] leading-[1.5] text-ink/75">Portal resmi Sentra Produksi Tempe Bangil — direktori UMKM, katalog produk, &amp; peta produksi.</p>
+          <p class="m-0 font-mono text-[11px] font-bold text-accent">01 / LIVE WEB PRODUCT</p>
+        </a>
+
+        <a
+          href="https://berdignus.my.id/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group reveal block rotate-1 border border-ink bg-white px-3 pt-3 pb-5 shadow-[4px_5px_0_#171717] transition-transform duration-200 hover:-translate-y-2 max-[760px]:rotate-0"
+          style="--reveal-delay: 180ms;"
+        >
+          <div class="relative grid h-[170px] place-items-center overflow-hidden bg-accent px-4 text-center text-[26px] font-black leading-[1.05] tracking-[-1.2px] text-white before:absolute before:inset-[14px] before:border before:border-white/35 before:content-['']">
+            <span class="absolute top-5 right-5 z-[2] bg-ink px-2 py-0.5 font-mono text-[9px] font-bold tracking-[0.08em] text-white">LIVE ↗</span>
+            <b class="z-[1]">Berdikari<br />Tech.</b>
+          </div>
+          <h3 class="mt-[15px] mb-[5px] flex items-center justify-between text-[1.1em] font-bold">
+            <span>Berdikari Tech</span>
+            <span class="text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+          </h3>
+          <p class="m-0 mb-2 text-[12px] leading-[1.5] text-ink/75">Website jasa software developer — pembuatan website kustom, aplikasi mobile, UI/UX design, &amp; konsultan IT.</p>
+          <p class="m-0 font-mono text-[11px] font-bold text-accent">02 / SOFTWARE AGENCY SITE</p>
+        </a>
+
+        <a
+          href="https://mikirflow-ai.netlify.app"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group reveal block -rotate-1 border border-ink bg-white px-3 pt-3 pb-5 shadow-[4px_5px_0_#e62638] transition-transform duration-200 hover:-translate-y-2 max-[760px]:rotate-0"
+          style="--reveal-delay: 260ms;"
+        >
+          <div class="relative grid h-[170px] place-items-center overflow-hidden bg-[#d8dbce] px-4 text-center text-[26px] font-black leading-[1.05] tracking-[-1.2px] text-[#111111] before:absolute before:inset-[14px] before:border before:border-ink/25 before:content-['']">
+            <span class="absolute top-5 right-5 z-[2] bg-accent px-2 py-0.5 font-mono text-[9px] font-bold tracking-[0.08em] text-white">LIVE ↗</span>
+            <b class="z-[1]">Mikirflow<br />AI.</b>
+          </div>
+          <h3 class="mt-[15px] mb-[5px] flex items-center justify-between text-[1.1em] font-bold">
+            <span>Mikirflow AI</span>
+            <span class="text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+          </h3>
+          <p class="m-0 mb-2 text-[12px] leading-[1.5] text-ink/75">Canvas AI Tool untuk merancang dan menyusun workflow proyek aplikasi secara visual.</p>
+          <p class="m-0 font-mono text-[11px] font-bold text-accent">03 / AI WORKFLOW TOOL</p>
+        </a>
+
+        <a
+          href="https://ulas-ai.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group reveal block rotate-1 border border-ink bg-white px-3 pt-3 pb-5 shadow-[4px_5px_0_#171717] transition-transform duration-200 hover:-translate-y-2 max-[760px]:rotate-0"
+          style="--reveal-delay: 340ms;"
+        >
+          <div class="relative grid h-[170px] place-items-center overflow-hidden bg-[#171717] px-4 text-center text-[26px] font-black leading-[1.05] tracking-[-1.2px] text-white before:absolute before:inset-[14px] before:border before:border-accent/60 before:content-['']">
+            <span class="absolute top-5 right-5 z-[2] bg-accent px-2 py-0.5 font-mono text-[9px] font-bold tracking-[0.08em] text-white">LIVE ↗</span>
+            <b class="z-[1]">Ulas<span class="text-accent">AI</span>.</b>
+          </div>
+          <h3 class="mt-[15px] mb-[5px] flex items-center justify-between text-[1.1em] font-bold">
+            <span>UlasAI</span>
+            <span class="text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+          </h3>
+          <p class="m-0 mb-2 text-[12px] leading-[1.5] text-ink/75">Aplikasi AI analisa sentimen ulasan Google Maps rumah sakit menjadi insight layanan terstruktur.</p>
+          <p class="m-0 font-mono text-[11px] font-bold text-accent">04 / AI SENTIMENT ANALYTICS</p>
+        </a>
+      </div>
+    </section>
+
+    <section id="contact" class="reveal flex items-end justify-between gap-5 border-t-2 border-ink pt-[45px] pb-20 max-[760px]:flex-col max-[760px]:items-start">
+      <div>
+        <div class="font-mono text-[12px] font-bold tracking-[1px] max-[760px]:text-[9px]">03 / GET IN TOUCH</div>
+        <h2 class="m-0 text-[clamp(36px,7vw,85px)] font-bold tracking-[-0.08em]">
+          LET'S BUILD<span class="text-accent">.</span>
+        </h2>
+        <p class="mt-2 mb-0">Have an idea? Let's turn it into something real.</p>
+      </div>
+      <a
+        href="https://wa.me/6285806155597?text=Hi%20Bagus%2C%20I%27d%20like%20to%20discuss%20a%20project."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2.5 bg-[#181818] px-5 py-[15px] text-[12px] font-extrabold text-white shadow-[4px_4px_#e62638] transition-transform hover:-translate-y-0.5 max-[760px]:w-full max-[760px]:justify-center"
+      >
+        <svg viewBox="0 0 24 24" class="h-4 w-4 text-accent" fill="currentColor" aria-hidden="true">
+          <path d="M12 2a10 10 0 00-8.66 15l-1.2 4.38 4.5-1.18A10 10 0 1012 2zm5.47 14.12c-.23.65-1.35 1.24-1.87 1.32-.48.07-1.08.1-1.74-.11-.4-.13-.92-.3-1.58-.58-2.78-1.2-4.6-4-4.74-4.18-.14-.18-1.13-1.5-1.13-2.86s.71-2.03.97-2.31c.26-.28.56-.35.75-.35h.54c.17 0 .41-.07.64.49.23.56.79 1.93.86 2.07.07.14.12.31.02.49-.1.19-.14.31-.28.47-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.28.72 1.19 1.55 1.93 1.07.95 1.97 1.25 2.25 1.39.28.14.44.12.6-.07.17-.19.7-.82.89-1.1.19-.28.37-.23.63-.14.26.1 1.63.77 1.91.91.28.14.47.21.54.33.07.12.07.68-.16 1.33z" />
+        </svg>
+        <span>CHAT ON WHATSAPP ↗</span>
+      </a>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="reveal flex flex-wrap items-center justify-between gap-3 bg-ink px-[4%] py-[18px] font-mono text-[12px] text-white max-[580px]:text-[11px]">
+    <span>© 2026 BAGOESDEV</span>
+    <div class="flex items-center gap-4">
+      <span class="max-[580px]:hidden">MADE FOR THE WEB ✳</span>
+      <a href="#top" class="inline-flex items-center gap-1.5 border border-white/35 px-3 py-1.5 text-[11px] font-bold text-white transition-colors hover:border-accent hover:bg-accent">
+        BACK TO TOP ↑
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Pixel-Precise Autonomous AI "dev" Construction Animation (0–3.5s)
+      // "bagoes" stays completely static in solid black; only "dev" is constructed.
+      const devStage = document.getElementById('dev-stage');
+      const devSvg = document.getElementById('dev-canvas-svg');
+      const titleEl = document.getElementById('hero-title');
+      if (devStage && devSvg && titleEl) {
+        const SVG_NS = 'http://www.w3.org/2000/svg';
+        const charEls = Array.from(devStage.querySelectorAll('.dev-char'));
+        const probeEl = document.getElementById('dev-baseline-probe');
+        const measureCanvas = document.createElement('canvas');
+        const mCtx = measureCanvas.getContext('2d');
+
+        let animFrame = null;
+        let timers = [];
+        let isRunning = false;
+
+        const clearTimeline = () => {
+          if (animFrame) cancelAnimationFrame(animFrame);
+          timers.forEach((t) => clearTimeout(t));
+          timers = [];
+          isRunning = false;
+        };
+
+        const svgEl = (tag, attrs = {}) => {
+          const el = document.createElementNS(SVG_NS, tag);
+          Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+          return el;
+        };
+
+        const buildBlueprintSvg = () => {
+          const stageRect = devStage.getBoundingClientRect();
+          const probeRect = probeEl ? probeEl.getBoundingClientRect() : stageRect;
+          const cs = getComputedStyle(titleEl);
+          const fontSize = parseFloat(cs.fontSize) || 120;
+          const strokeW = Math.max(1.2, Math.min(2.6, fontSize * 0.014));
+
+          mCtx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+
+          const baselineY = probeEl
+            ? probeRect.top - stageRect.top
+            : stageRect.height * 0.82;
+
+          // Measure exact glyph ink boxes for d, e, v
+          const boxes = charEls.map((el) => {
+            const r = el.getBoundingClientRect();
+            const ch = el.textContent;
+            const m = mCtx.measureText(ch);
+            const originX = r.left - stageRect.left;
+            const inkLeft = originX - (m.actualBoundingBoxLeft || 0);
+            const inkRight = originX + (m.actualBoundingBoxRight || m.width);
+            const inkTop = baselineY - (m.actualBoundingBoxAscent || fontSize * 0.72);
+            const inkBottom = baselineY + (m.actualBoundingBoxDescent || 0);
+            return {
+              ch,
+              originX,
+              x: inkLeft,
+              y: inkTop,
+              w: Math.max(4, inkRight - inkLeft),
+              h: Math.max(4, inkBottom - inkTop),
+              bottom: inkBottom
+            };
+          });
+
+          const pad = Math.max(4, fontSize * 0.04);
+          const outerX = Math.min(...boxes.map((b) => b.x)) - pad;
+          const outerY = Math.min(...boxes.map((b) => b.y)) - pad;
+          const outerRight = Math.max(...boxes.map((b) => b.x + b.w)) + pad;
+          const outerBottom = Math.max(...boxes.map((b) => b.bottom)) + pad * 0.6;
+          const outerW = outerRight - outerX;
+          const outerH = outerBottom - outerY;
+
+          const capTopY = boxes[0].y;
+          const xHeightY = boxes[1].y;
+          const gridStep = Math.max(10, Math.round(outerH / 8));
+          const scanW = Math.max(14, outerW * 0.14);
+
+          devStage.style.setProperty('--scan-dist', `${Math.max(0, outerW - scanW)}px`);
+          devSvg.setAttribute('viewBox', `0 0 ${stageRect.width.toFixed(2)} ${stageRect.height.toFixed(2)}`);
+          devSvg.innerHTML = '';
+
+          // Defs
+          const defs = svgEl('defs');
+          const pat = svgEl('pattern', {
+            id: 'dev-grid-pat',
+            width: gridStep,
+            height: gridStep,
+            patternUnits: 'userSpaceOnUse',
+            x: outerX,
+            y: outerY
+          });
+          pat.appendChild(
+            svgEl('path', {
+              d: `M ${gridStep} 0 L 0 0 0 ${gridStep}`,
+              fill: 'none',
+              stroke: '#171717',
+              'stroke-opacity': '0.13',
+              'stroke-width': '0.75'
+            })
+          );
+          const grad = svgEl('linearGradient', { id: 'dev-scan-grad', x1: 0, y1: 0, x2: 1, y2: 0 });
+          grad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': '#E62638', 'stop-opacity': '0' }));
+          grad.appendChild(svgEl('stop', { offset: '65%', 'stop-color': '#E62638', 'stop-opacity': '0.24' }));
+          grad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': '#E62638', 'stop-opacity': '0.95' }));
+
+          const glyphClip = svgEl('clipPath', { id: 'dev-glyph-clip' });
+          boxes.forEach((b) => {
+            const ct = svgEl('text', {
+              x: b.originX,
+              y: baselineY,
+              'font-family': cs.fontFamily,
+              'font-size': cs.fontSize,
+              'font-weight': cs.fontWeight,
+              'letter-spacing': '0'
+            });
+            ct.textContent = b.ch;
+            glyphClip.appendChild(ct);
+          });
+
+          defs.appendChild(pat);
+          defs.appendChild(grad);
+          defs.appendChild(glyphClip);
+          devSvg.appendChild(defs);
+
+          // Phase 01 — Blueprint Group
+          const bpGroup = svgEl('g', { class: 'dev-blueprint' });
+          bpGroup.appendChild(svgEl('rect', { x: outerX, y: outerY, width: outerW, height: outerH, fill: 'url(#dev-grid-pat)' }));
+          bpGroup.appendChild(
+            svgEl('rect', {
+              x: outerX,
+              y: outerY,
+              width: outerW,
+              height: outerH,
+              fill: 'none',
+              stroke: '#E62638',
+              'stroke-opacity': '0.55',
+              'stroke-width': '1',
+              'stroke-dasharray': '4 3'
+            })
+          );
+
+          // Per-letter bounding boxes
+          boxes.forEach((b) => {
+            bpGroup.appendChild(
+              svgEl('rect', {
+                x: b.x - 1.5,
+                y: b.y - 1.5,
+                width: b.w + 3,
+                height: b.h + 3,
+                fill: 'none',
+                stroke: '#171717',
+                'stroke-opacity': '0.32',
+                'stroke-width': '0.8'
+              })
+            );
+          });
+
+          // Horizontal alignment guides: cap-height, x-height, baseline
+          [
+            { y: capTopY, op: 0.4, dash: '3 3' },
+            { y: xHeightY, op: 0.4, dash: '3 3' },
+            { y: baselineY, op: 0.65, dash: 'none' }
+          ].forEach((gLine) => {
+            bpGroup.appendChild(
+              svgEl('line', {
+                x1: outerX - pad * 1.8,
+                y1: gLine.y,
+                x2: outerRight + pad * 1.8,
+                y2: gLine.y,
+                stroke: '#E62638',
+                'stroke-opacity': gLine.op,
+                'stroke-width': '0.85',
+                ...(gLine.dash !== 'none' ? { 'stroke-dasharray': gLine.dash } : {})
+              })
+            );
+          });
+
+          // Measurement lines (top width & right height)
+          const mTopY = outerY - pad * 1.1;
+          const mRightX = outerRight + pad * 1.1;
+          bpGroup.appendChild(svgEl('line', { x1: outerX, y1: mTopY, x2: outerRight, y2: mTopY, stroke: '#E62638', 'stroke-width': '0.9' }));
+          bpGroup.appendChild(svgEl('line', { x1: outerX, y1: mTopY - 3, x2: outerX, y2: mTopY + 3, stroke: '#E62638', 'stroke-width': '1' }));
+          bpGroup.appendChild(svgEl('line', { x1: outerRight, y1: mTopY - 3, x2: outerRight, y2: mTopY + 3, stroke: '#E62638', 'stroke-width': '1' }));
+          bpGroup.appendChild(svgEl('line', { x1: mRightX, y1: outerY, x2: mRightX, y2: outerBottom, stroke: '#E62638', 'stroke-width': '0.9' }));
+          bpGroup.appendChild(svgEl('line', { x1: mRightX - 3, y1: outerY, x2: mRightX + 3, y2: outerY, stroke: '#E62638', 'stroke-width': '1' }));
+          bpGroup.appendChild(svgEl('line', { x1: mRightX - 3, y1: outerBottom, x2: mRightX + 3, y2: outerBottom, stroke: '#E62638', 'stroke-width': '1' }));
+
+          const labelSize = Math.max(8, Math.min(11, fontSize * 0.065));
+          const bpLabel = svgEl('text', {
+            x: outerX + 2,
+            y: mTopY - 5,
+            fill: '#E62638',
+            'font-family': cs.fontFamily.includes('Space') ? '"JetBrains Mono", monospace' : 'monospace',
+            'font-size': labelSize,
+            'font-weight': '700',
+            'letter-spacing': '0.08em'
+          });
+          bpLabel.textContent = `AI.BLUEPRINT // ${Math.round(outerW)}×${Math.round(outerH)}PX`;
+          bpGroup.appendChild(bpLabel);
+
+          // Corner anchor points
+          const anchSize = Math.max(4, Math.min(6, fontSize * 0.035));
+          [
+            [outerX, outerY],
+            [outerRight, outerY],
+            [outerX, outerBottom],
+            [outerRight, outerBottom]
+          ].forEach(([ax, ay]) => {
+            bpGroup.appendChild(
+              svgEl('rect', {
+                x: ax - anchSize / 2,
+                y: ay - anchSize / 2,
+                width: anchSize,
+                height: anchSize,
+                fill: '#ffffff',
+                stroke: '#E62638',
+                'stroke-width': '1.1'
+              })
+            );
+          });
+          devSvg.appendChild(bpGroup);
+
+          // Phase 02 — Exact Glyph Vector Outlines + Control Points
+          const vecGroup = svgEl('g', { class: 'dev-vectors' });
+          const perim = fontSize * 4.2;
+          const vecTexts = [];
+          const ctrlGroups = [];
+
+          boxes.forEach((b) => {
+            const t = svgEl('text', {
+              x: b.originX,
+              y: baselineY,
+              fill: 'none',
+              stroke: '#E62638',
+              'stroke-width': strokeW,
+              'stroke-linejoin': 'round',
+              'stroke-linecap': 'round',
+              'font-family': cs.fontFamily,
+              'font-size': cs.fontSize,
+              'font-weight': cs.fontWeight,
+              'stroke-dasharray': perim,
+              'stroke-dashoffset': perim
+            });
+            t.textContent = b.ch;
+            vecGroup.appendChild(t);
+            vecTexts.push(t);
+
+            // Temporary vector control points & handles around each exact letter
+            const cg = svgEl('g', { style: 'opacity:0; transition: opacity 0.25s ease;' });
+            cg.appendChild(svgEl('line', { x1: b.x, y1: b.y, x2: b.x + b.w, y2: b.y, stroke: '#171717', 'stroke-opacity': '0.4', 'stroke-width': '0.8' }));
+            [
+              [b.x, b.y],
+              [b.x + b.w, b.y],
+              [b.x + b.w / 2, b.y + b.h / 2],
+              [b.x + b.w, b.bottom]
+            ].forEach(([cx, cy], pIdx) => {
+              cg.appendChild(
+                svgEl('circle', {
+                  cx,
+                  cy,
+                  r: Math.max(2, strokeW * 1.15),
+                  fill: pIdx === 2 ? '#E62638' : '#ffffff',
+                  stroke: '#E62638',
+                  'stroke-width': '1.2'
+                })
+              );
+            });
+            vecGroup.appendChild(cg);
+            ctrlGroups.push(cg);
+          });
+          devSvg.appendChild(vecGroup);
+
+          // Phase 03 — Clipped Color-Palette Micro-Swatches inside exact letter glyphs
+          const fragGroup = svgEl('g', {
+            class: 'dev-fragments',
+            'clip-path': 'url(#dev-glyph-clip)'
+          });
+          const paletteShades = ['#E62638', '#FF4D5E', '#CC1F30', '#E62638', '#F2384A'];
+          const cell = Math.max(5, Math.min(11, Math.round(outerH / 16)));
+          const gap = 1;
+          const step = cell + gap;
+
+          boxes.forEach((b, bIdx) => {
+            const cols = Math.ceil(b.w / step) + 1;
+            const rows = Math.ceil(b.h / step) + 1;
+            for (let r = 0; r < rows; r++) {
+              for (let c = 0; c < cols; c++) {
+                const fx = b.x + c * step;
+                const fy = b.y + r * step;
+                const shade = paletteShades[(bIdx + r * 3 + c * 5) % paletteShades.length];
+                const delay = Math.min(380, bIdx * 95 + c * 18 + (rows - r) * 8);
+                fragGroup.appendChild(
+                  svgEl('rect', {
+                    class: 'dev-frag',
+                    x: fx,
+                    y: fy,
+                    width: cell,
+                    height: cell,
+                    rx: 1,
+                    fill: shade,
+                    style: `transform: scale(0.15); transition-delay: ${delay}ms;`
+                  })
+                );
+              }
+            }
+          });
+          devSvg.appendChild(fragGroup);
+
+          // Mini AI Color Palette Swatch Bar (appears during Phase 03)
+          const palGroup = svgEl('g', { class: 'dev-palette' });
+          const palW = 94;
+          const palH = 18;
+          const palX = Math.max(outerX, outerRight - palW);
+          const palY = mTopY - palH - 4;
+          palGroup.appendChild(
+            svgEl('rect', {
+              x: palX,
+              y: palY,
+              width: palW,
+              height: palH,
+              fill: '#171717',
+              stroke: '#E62638',
+              'stroke-width': '0.9'
+            })
+          );
+          ['#3A3A3A', '#FF6B7A', '#E62638'].forEach((col, idx) => {
+            palGroup.appendChild(
+              svgEl('rect', {
+                x: palX + 5 + idx * 11,
+                y: palY + 4,
+                width: 9,
+                height: 10,
+                fill: col,
+                stroke: idx === 2 ? '#ffffff' : 'none',
+                'stroke-width': idx === 2 ? '1' : '0'
+              })
+            );
+          });
+          const palText = svgEl('text', {
+            x: palX + 41,
+            y: palY + 11.5,
+            fill: '#ffffff',
+            'font-family': '"JetBrains Mono", monospace',
+            'font-size': '6.5',
+            'font-weight': '700',
+            'letter-spacing': '0.04em'
+          });
+          palText.textContent = '#E62638';
+          palGroup.appendChild(palText);
+          devSvg.appendChild(palGroup);
+
+          // Phase 03 — Validation Scan Beam
+          const scanGroup = svgEl('g', { class: 'dev-scan' });
+          scanGroup.appendChild(
+            svgEl('rect', {
+              class: 'dev-scan-line',
+              x: outerX,
+              y: outerY,
+              width: scanW,
+              height: outerH,
+              fill: 'url(#dev-scan-grad)'
+            })
+          );
+          devSvg.appendChild(scanGroup);
+
+          // Animated AI Cursor
+          const cursorScale = Math.max(0.85, Math.min(1.35, fontSize / 120));
+          const aiCursor = svgEl('g', {
+            id: 'dev-ai-cursor',
+            class: 'dev-ai-cursor',
+            transform: `translate(${boxes[0].x}, ${boxes[0].y}) scale(${cursorScale})`,
+            style: 'opacity:0;'
+          });
+          aiCursor.appendChild(
+            svgEl('polygon', {
+              points: '0,0 0,15 4,11 8,17 10,16 6,10 12,10',
+              fill: '#171717',
+              stroke: '#ffffff',
+              'stroke-width': '1'
+            })
+          );
+          aiCursor.appendChild(svgEl('rect', { x: 12, y: 11, width: 20, height: 10, rx: 2, fill: '#E62638' }));
+          const cText = svgEl('text', {
+            x: 22,
+            y: 18.2,
+            'text-anchor': 'middle',
+            fill: '#ffffff',
+            'font-family': '"JetBrains Mono", monospace',
+            'font-size': '6.5',
+            'font-weight': '700',
+            'letter-spacing': '0.04em'
+          });
+          cText.textContent = 'AI';
+          aiCursor.appendChild(cText);
+          devSvg.appendChild(aiCursor);
+
+          return { boxes, vecTexts, ctrlGroups, aiCursor, perim, cursorScale, outerRight, outerY };
+        };
+
+        const runDevConstruction = () => {
+          clearTimeline();
+
+          if (reducedMotion) {
+            devStage.className = 'dev-stage relative inline-block cursor-pointer is-final';
+            return;
+          }
+
+          isRunning = true;
+          const { boxes, vecTexts, ctrlGroups, aiCursor, perim, cursorScale, outerRight, outerY } = buildBlueprintSvg();
+          devStage.className = 'dev-stage relative inline-block cursor-pointer';
+
+          // Phase 01 — Blueprint Initialization (0–0.6s)
+          requestAnimationFrame(() => {
+            devStage.classList.add('is-blueprint');
+          });
+
+          // Phase 02 — Vector Construction (0.6–1.5s)
+          timers.push(
+            setTimeout(() => {
+              devStage.classList.add('is-vector');
+              aiCursor.style.opacity = '1';
+
+              const startTime = performance.now();
+              const letterDuration = 300;
+              const totalVectorDuration = letterDuration * vecTexts.length;
+
+              const stepVector = (now) => {
+                const elapsed = now - startTime;
+
+                vecTexts.forEach((t, idx) => {
+                  const localStart = idx * letterDuration;
+                  const progress = Math.min(1, Math.max(0, (elapsed - localStart) / letterDuration));
+                  const eased = 1 - Math.pow(1 - progress, 2.2);
+                  t.style.strokeDashoffset = `${perim * (1 - eased)}`;
+
+                  if (progress > 0 && ctrlGroups[idx]) {
+                    ctrlGroups[idx].style.opacity = '1';
+                  }
+
+                  if (elapsed >= localStart && elapsed <= localStart + letterDuration) {
+                    const b = boxes[idx];
+                    const angle = eased * Math.PI * 2;
+                    const cx = b.x + b.w * (0.2 + 0.65 * eased);
+                    const cy = b.y + b.h * (0.5 - 0.38 * Math.cos(angle));
+                    aiCursor.setAttribute('transform', `translate(${cx.toFixed(1)}, ${cy.toFixed(1)}) scale(${cursorScale})`);
+                  }
+                });
+
+                if (elapsed < totalVectorDuration) {
+                  animFrame = requestAnimationFrame(stepVector);
+                } else {
+                  vecTexts.forEach((t) => {
+                    t.style.strokeDashoffset = '0';
+                  });
+                }
+              };
+
+              animFrame = requestAnimationFrame(stepVector);
+            }, 600)
+          );
+
+          // Phase 03 — AI Assembly & Validation Scan (1.5–2.5s)
+          timers.push(
+            setTimeout(() => {
+              devStage.classList.add('is-assembled');
+              aiCursor.setAttribute('transform', `translate(${(outerRight - 10).toFixed(1)}, ${(outerY + 8).toFixed(1)}) scale(${cursorScale})`);
+            }, 1500)
+          );
+
+          // Phase 04 — Finalization (2.5–3.5s)
+          timers.push(
+            setTimeout(() => {
+              devStage.classList.add('is-final');
+              aiCursor.style.opacity = '0';
+              isRunning = false;
+            }, 2500)
+          );
+        };
+
+        const startWhenReady = () => {
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(runDevConstruction);
+          } else {
+            runDevConstruction();
+          }
+        };
+
+        startWhenReady();
+        devStage.addEventListener('click', runDevConstruction);
+        window.addEventListener('resize', () => {
+          if (!isRunning && devStage.classList.contains('is-final')) {
+            buildBlueprintSvg();
+          }
+        });
+      }
+
+      // 2. AI Prompt Typewriter Cycler
+      const typeEl = document.getElementById('hero-typewriter');
+      if (typeEl && !reducedMotion) {
+        const phrases = [
+          'TURNING IDEAS INTO LIVE WEB PRODUCTS',
+          'RAPID MVP × AI-ASSISTED WORKFLOW',
+          'DESIGN WITH PURPOSE // SHIP WITH AI',
+          'AI-POWERED PRODUCT BUILDER'
+        ];
+        let phraseIdx = 0;
+        let charIdx = phrases[0].length;
+        let deleting = true;
+
+        const stepType = () => {
+          const current = phrases[phraseIdx];
+          if (deleting) {
+            charIdx -= 1;
+            typeEl.textContent = current.slice(0, charIdx);
+            if (charIdx <= 0) {
+              deleting = false;
+              phraseIdx = (phraseIdx + 1) % phrases.length;
+              setTimeout(stepType, 320);
+              return;
+            }
+            setTimeout(stepType, 26);
+          } else {
+            charIdx += 1;
+            typeEl.textContent = current.slice(0, charIdx);
+            if (charIdx >= current.length) {
+              deleting = true;
+              setTimeout(stepType, 2200);
+              return;
+            }
+            setTimeout(stepType, 45);
+          }
+        };
+
+        setTimeout(stepType, 2000);
+      }
+
+      // 3. Subtle Neural Network Canvas
+      const canvas = document.getElementById('hero-neural-canvas');
+      if (canvas && !reducedMotion) {
+        const ctx = canvas.getContext('2d');
+        let width = 0;
+        let height = 0;
+        let nodes = [];
+        const pointer = { x: -9999, y: -9999 };
+
+        const resize = () => {
+          const rect = canvas.parentElement.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = rect.width;
+          height = rect.height;
+          canvas.width = width * dpr;
+          canvas.height = height * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const count = Math.min(36, Math.max(16, Math.floor((width * height) / 36000)));
+          nodes = Array.from({ length: count }, (_, i) => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.45,
+            vy: (Math.random() - 0.5) * 0.45,
+            accent: i % 5 === 0,
+            r: i % 5 === 0 ? 2.6 : 1.8
+          }));
+        };
+
+        const draw = () => {
+          ctx.clearRect(0, 0, width, height);
+
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            n.x += n.vx;
+            n.y += n.vy;
+
+            if (n.x < 0 || n.x > width) n.vx *= -1;
+            if (n.y < 0 || n.y > height) n.vy *= -1;
+
+            const dxp = pointer.x - n.x;
+            const dyp = pointer.y - n.y;
+            const distP = Math.hypot(dxp, dyp);
+            if (distP < 150 && distP > 1) {
+              n.x -= (dxp / distP) * 0.35;
+              n.y -= (dyp / distP) * 0.35;
+            }
+
+            for (let j = i + 1; j < nodes.length; j++) {
+              const m = nodes[j];
+              const dist = Math.hypot(n.x - m.x, n.y - m.y);
+              if (dist < 155) {
+                const alpha = (1 - dist / 155) * 0.22;
+                ctx.strokeStyle =
+                  n.accent || m.accent
+                    ? `rgba(230, 38, 56, ${alpha * 1.15})`
+                    : `rgba(23, 23, 23, ${alpha})`;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(n.x, n.y);
+                ctx.lineTo(m.x, m.y);
+                ctx.stroke();
+              }
+            }
+
+            ctx.fillStyle = n.accent ? 'rgba(230, 38, 56, 0.7)' : 'rgba(23, 23, 23, 0.35)';
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          requestAnimationFrame(draw);
+        };
+
+        canvas.parentElement.addEventListener('mousemove', (e) => {
+          const rect = canvas.getBoundingClientRect();
+          pointer.x = e.clientX - rect.left;
+          pointer.y = e.clientY - rect.top;
+        });
+        canvas.parentElement.addEventListener('mouseleave', () => {
+          pointer.x = -9999;
+          pointer.y = -9999;
+        });
+
+        window.addEventListener('resize', resize);
+        resize();
+        requestAnimationFrame(draw);
+      }
+
+      // 4. Scroll-triggered Entrance Animations for All Sections
+      const revealEls = document.querySelectorAll('.reveal');
+      if (revealEls.length) {
+        if (reducedMotion || !('IntersectionObserver' in window)) {
+          revealEls.forEach((el) => el.classList.add('is-visible'));
+        } else {
+          const observer = new IntersectionObserver(
+            (entries, obs) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  obs.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+          );
+
+          revealEls.forEach((el) => observer.observe(el));
+        }
+      }
+    })();
+  </script>
+
+</body>
+</html>
